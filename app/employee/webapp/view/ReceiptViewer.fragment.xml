@@ -1,0 +1,47 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Dialog
+        id="receiptDialog"
+        title="Receipt Preview"
+        contentWidth="80%"
+        contentHeight="80%"
+        resizable="true"
+        draggable="true">
+
+        <content>
+            <VBox
+                width="100%"
+                height="100%">
+
+                <Image
+                    id="receiptImage"
+                    width="100%"
+                    height="65vh"
+                    densityAware="false"
+                    visible="false"/>
+
+                <PDFViewer
+                    id="receiptPdfViewer"
+                    source="{receiptPreview>/Source}"
+                    title="{receiptPreview>/Title}"
+                    height="70vh"
+                    width="100%"
+                    isTrustedSource="true"
+                    showDownloadButton="false"
+                    visible="false"
+                    loaded=".onPDFViewerLoaded"
+                    error=".onPDFViewerError"/>
+
+            </VBox>
+        </content>
+
+        <beginButton>
+            <Button
+                text="Close"
+                press=".onCloseReceipt"/>
+        </beginButton>
+
+    </Dialog>
+</core:FragmentDefinition>

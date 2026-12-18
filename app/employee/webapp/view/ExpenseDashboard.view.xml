@@ -1,0 +1,158 @@
+
+<mvc:View
+    controllerName="employee.controller.ExpenseDashboard"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page id="page" title="Expense Dashboard">
+
+        <content>
+            <VBox class="sapUiResponsiveContentPadding">
+
+                <!-- Welcome Banner -->
+                <VBox
+                    class="sapUiSmallMargin welcomeBanner"
+                    width="auto">
+
+                    <VBox class="welcomeContent" width="100%">
+
+                        <!-- Top content -->
+                        <VBox class="welcomeText">
+                            <Title
+                                text="Welcome, {session>/userName}!"
+                                level="H1"
+                                wrapping="true"/>
+
+                            <Text
+                                text="Manage your travel and expense claims here."
+                                wrapping="true"/>
+                        </VBox>
+
+                        <!-- Bottom button -->
+                        <Button
+                            text="Create Expense"
+                            icon="sap-icon://add"
+                            class="createExpenseBtn"
+                            type="Emphasized"
+                            press=".onCreateExpense"/>
+
+                    </VBox>
+                </VBox>
+                <!-- Previous Claims -->
+
+                <Table
+                    id="claimsTable"
+                    inset="false"
+                    class="sapUiSmallMargin"
+                    width="auto"
+                    fixedLayout="true"
+                    autoPopinMode="true"
+                    growing="true"
+                    growingScrollToLoad="true"
+                    items="{
+                        path: '/ExpenseClaim',
+                        sorter: {
+                            path: 'createdAt',
+                            descending: true
+                        }
+                    }">
+
+                    <headerToolbar>
+                        <OverflowToolbar>
+                            <Title
+                                text="My Previous Claims"
+                                level="H2"/>
+                            <ToolbarSpacer/>
+                        </OverflowToolbar>
+                    </headerToolbar>
+
+                    <columns>
+                        <Column width="40em">
+                            <Text text="Trip Purpose"/>
+                        </Column>
+
+                        <Column minScreenWidth="Tablet" demandPopin="true">
+                            <Text text="Travel Period"/>
+                        </Column>
+
+                        <Column hAlign="End">
+                            <Text text="Total Amount"/>
+                        </Column>
+
+                        <Column minScreenWidth="Tablet" demandPopin="true">
+                            <Text text="Status"/>
+                        </Column>
+
+                        <Column hAlign="Center">
+                            <Text text="Actions"/>
+                        </Column>
+                    </columns>
+
+                    <items>
+                        <ColumnListItem 
+                            type="Navigation"
+                            press=".onClaimPress"
+                            vAlign="Middle">
+                            <cells>
+
+                                <!-- Trip Purpose -->
+                                <VBox>
+                                    <ObjectIdentifier
+                                        title="{tripPurpose}"
+                                        text="{destination}"/>
+
+                                    <Text
+                                        text="{= 'Claim ID: ' + ${ID} }"
+                                        class="claimIdText"
+                                        wrapping="true"/>
+                                </VBox>
+
+                                <!-- Travel Period -->
+                                <Text
+                                    text="{= ${travelFromDate} + ' - ' + ${travelToDate} }"/>
+
+                                <!-- Total Amount -->
+                                <ObjectNumber
+                                    number="{totalAmount}"
+                                    unit="{currency}"/>
+
+                                <!-- Claim Status -->
+                                <ObjectStatus
+                                    text="{= ${status} === 'ManagerReviewed' ? 'Waiting for Approval' : ${status} }"
+                                    state="{= ${status} === 'Draft' ? 'Information' : ${status} === 'Submitted' ? 'Information' : ${status} === 'ManagerReviewed' ? 'Warning' : ${status} === 'Paid' ? 'Success' : ${status} === 'Rejected' ? 'Error' : 'None' }"/>
+
+                                <!-- Actions -->
+                                <HBox
+                                    justifyContent="Center"
+                                    alignItems="Center">
+
+                                    <Button
+                                        text="Submit"
+                                        type="Emphasized"
+                                        icon="sap-icon://accept"
+                                        visible="{= %{status} === 'Draft' }"
+                                        press=".onSubmitClaim"/>
+
+                                    <Button
+                                        text="Withdraw"
+                                        type="Reject"
+                                        icon="sap-icon://undo"
+                                        visible="{= %{status} === 'Submitted' }"
+                                        press=".onWithdrawClaim"
+                                        class="sapUiTinyMarginBegin"/>
+
+                                </HBox>
+
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+
+                </Table>
+
+
+
+            </VBox>
+        </content>
+
+    </Page>
+</mvc:View>

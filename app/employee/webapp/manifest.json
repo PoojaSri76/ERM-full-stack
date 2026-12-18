@@ -1,0 +1,139 @@
+{
+  "_version": "1.90.0",
+  "sap.app": {
+    "id": "employee",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.34.0",
+      "toolsId": "ebef3922-83c0-451c-951f-f8ea56ba7540"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/expense/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.154.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "employee.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "employee.view",
+        "async": true,
+        "viewPath": "employee.view"
+      },
+      "routes": [
+        {
+          "name": "RouteExpenseDashboard",
+          "pattern": ":?query:",
+          "target": [
+            "TargetExpenseDashboard"
+          ]
+        },
+        {
+          "name": "CreateExpense",
+          "pattern": "createExpense",
+          "target": [
+            "CreateExpense"
+          ]
+        },
+        {
+          "name": "ExpenseClaimDetails",
+          "pattern": "ExpenseClaimDetails/{claimId}",
+          "target": [
+            "ExpenseClaimDetails"
+          ]
+        }
+      ],
+      "targets": {
+        "TargetExpenseDashboard": {
+          "id": "ExpenseDashboard",
+          "name": "ExpenseDashboard"
+        },
+        "CreateExpense":{
+          "id": "CreateExpense",
+          "name": "CreateExpense"
+        },
+        "ExpenseClaimDetails":{
+          "id": "ExpenseClaimDetails",
+          "name": "ExpenseClaimDetails"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "employee.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

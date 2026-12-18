@@ -1,0 +1,364 @@
+
+<mvc:View
+    controllerName="employee.controller.ExpenseClaimDetails"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:timeline="sap.suite.ui.commons"
+    xmlns:core="sap.ui.core">
+
+    <Page
+        showNavButton="true"
+        navButtonPress=".onNavBack"
+        title="Expense Claim Details">
+
+        <content>
+
+            <uxap:ObjectPageLayout
+                id="claimObjectPage"
+                upperCaseAnchorBar="false"
+                toggleHeaderOnTitleClick="true"
+                headerContentPinnable="true"
+                preserveHeaderStateOnScroll="false">
+
+                <!-- DYNAMIC HEADER TITLE -->
+                <uxap:headerTitle>
+                    <uxap:ObjectPageDynamicHeaderTitle>
+
+                        <uxap:expandedHeading>
+                            <HBox alignItems="Center">
+                                <core:Icon
+                                    src="sap-icon://travel-expense"
+                                    size="2rem"
+                                    class="sapUiSmallMarginEnd"/>
+
+                                <Title
+                                    text="Expense Claim Details"
+                                    level="H2"/>
+                            </HBox>
+                        </uxap:expandedHeading>
+
+                        <uxap:snappedHeading>
+                            <HBox alignItems="Center">
+                                <core:Icon
+                                    src="sap-icon://travel-expense"
+                                    class="sapUiTinyMarginEnd"/>
+
+                                <Title
+                                    text="Expense Claim Details"
+                                    level="H4"/>
+                            </HBox>
+                        </uxap:snappedHeading>
+
+                    </uxap:ObjectPageDynamicHeaderTitle>
+                </uxap:headerTitle>
+
+                <!-- HEADER CONTENT -->
+                <uxap:headerContent>
+
+                    <ObjectStatus
+                        title="Claim Status"
+                        text="{status}"
+                        state="{= ${status} === 'Paid' ? 'Success' :
+                            ${status} === 'Rejected' ? 'Error' :
+                            ${status} === 'ManagerReviewed' ? 'Warning' :
+                            'Information' }"/>
+
+                    <ObjectAttribute
+                        title="Claim ID"
+                        text="{ID}"/>
+
+                    <ObjectAttribute
+                        title="Total Amount"
+                        text="{totalAmount} {currency}"/>
+
+                </uxap:headerContent>
+
+                <!-- PAGE SECTIONS -->
+                <uxap:sections>
+
+                    <!-- SECTION 1: TRAVEL DETAILS -->
+                    <uxap:ObjectPageSection
+                        title="Travel Details">
+
+                        <uxap:subSections>
+                            <uxap:ObjectPageSubSection>
+
+                                <uxap:blocks>
+
+
+                                    <VBox width="100%">
+
+                                        <!-- PURPOSE AND DESTINATION -->
+                                        <HBox
+                                            width="100%"
+                                            alignItems="Start"
+                                            wrap="Wrap">
+
+                                            <VBox width="50%">
+                                                <HBox alignItems="Center">
+                                                    <core:Icon
+                                                        src="sap-icon://briefcase"
+                                                        color="#0A6ED1"
+                                                        class="sapUiTinyMarginEnd"/>
+                                                    <Label text="TRIP PURPOSE"/>
+                                                </HBox>
+
+                                                <Title
+                                                    text="{tripPurpose}"
+                                                    level="H4"
+                                                    class="sapUiTinyMarginTop"/>
+                                            </VBox>
+
+                                            <VBox width="50%">
+                                                <HBox alignItems="Center">
+                                                    <core:Icon
+                                                        src="sap-icon://map"
+                                                        color="#0A6ED1"
+                                                        class="sapUiTinyMarginEnd"/>
+                                                    <Label text="DESTINATION"/>
+                                                </HBox>
+
+                                                <Title
+                                                    text="{destination}"
+                                                    level="H4"
+                                                    class="sapUiTinyMarginTop"/>
+                                            </VBox>
+
+                                        </HBox>
+
+                                        <!-- TRAVEL PERIOD AND STATUS -->
+                                        <HBox
+                                            width="100%"
+                                            alignItems="Start"
+                                            wrap="Wrap"
+                                            class="sapUiMediumMarginTop">
+
+                                            <VBox width="50%">
+                                                <HBox alignItems="Center">
+                                                    <core:Icon
+                                                        src="sap-icon://calendar"
+                                                        color="#0A6ED1"
+                                                        class="sapUiTinyMarginEnd"/>
+                                                    <Label text="TRAVEL PERIOD"/>
+                                                </HBox>
+
+                                                <Title
+                                                    level="H4"
+                                                    class="sapUiTinyMarginTop"
+                                                    text="{
+                                                        parts: [
+                                                            {path: 'travelFromDate'},
+                                                            {path: 'travelToDate'}
+                                                        ],
+                                                        formatter: '.formatTravelPeriod'
+                                                    }"/>
+                                            </VBox>
+
+                                            <VBox width="50%">
+                                                <HBox alignItems="Center">
+                                                    <core:Icon
+                                                        src="sap-icon://status-in-process"
+                                                        color="#0A6ED1"
+                                                        class="sapUiTinyMarginEnd"/>
+                                                    <Label text="CLAIM STATUS"/>
+                                                </HBox>
+
+                                                <ObjectStatus
+                                                    text="{status}"
+                                                    state="{= ${status} === 'Paid' ? 'Success' :
+                                                        ${status} === 'Rejected' ? 'Error' :
+                                                        ${status} === 'ManagerReviewed' ? 'Warning' :
+                                                        'Information' }"
+                                                    class="sapUiTinyMarginTop"/>
+                                            </VBox>
+
+                                        </HBox>
+
+                                    </VBox>
+
+
+                                </uxap:blocks>
+
+                            </uxap:ObjectPageSubSection>
+                        </uxap:subSections>
+
+                    </uxap:ObjectPageSection>
+
+
+                    <!-- SECTION 2: EXPENSE ITEMS & SUMMARY -->
+                    <uxap:ObjectPageSection
+                        title="Expense Items &amp; Summary">
+
+                        <uxap:subSections>
+                            <uxap:ObjectPageSubSection>
+
+                                <uxap:blocks>
+
+
+                                    <VBox
+                                        width="100%"
+                                        class="sapUiMediumMarginTop">
+
+                                        <Title
+                                            text="Expense Items"
+                                            level="H3"
+                                            class="sapUiSmallMarginBottom"/>
+
+                                        <Table
+                                            width="100%"
+                                            items="{expenseItems}"
+                                            growing="true"
+                                            growingThreshold="5"
+                                            inset="false"
+                                            mode="None"
+                                            sticky="ColumnHeaders"
+                                            class="sapUiResponsiveContentPadding">
+
+                                            <columns>
+                                                <Column width="15%">
+                                                    <Text text="Category"/>
+                                                </Column>
+
+                                                <Column width="15%">
+                                                    <Text text="Expense Date"/>
+                                                </Column>
+
+                                                <Column width="18%" hAlign="End">
+                                                    <Text text="Original Amount"/>
+                                                </Column>
+
+                                                <Column width="18%" hAlign="End">
+                                                    <Text text="Converted INR"/>
+                                                </Column>
+
+                                                <Column width="34%">
+                                                    <Text text="Description"/>
+                                                </Column>
+                                            </columns>
+
+                                            <items>
+                                                <ColumnListItem vAlign="Middle">
+                                                    <cells>
+
+                                                        <ObjectIdentifier
+                                                            title="{category/description}"/>
+
+                                                        <Text text="{expenseDate}"/>
+
+                                                        <ObjectNumber
+                                                            number="{amount}"
+                                                            unit="{currency}"
+                                                            emphasized="false"/>
+
+                                                        <ObjectNumber
+                                                            number="{convertedAmount}"
+                                                            unit="INR"
+                                                            emphasized="true"/>
+
+                                                        <Text
+                                                            text="{description}"
+                                                            wrapping="true"/>
+                                                    </cells>
+                                                </ColumnListItem>
+                                            </items>
+                                        </Table>
+
+                                        <!-- CLAIM SUMMARY -->
+                                        <HBox
+                                            width="100%"
+                                            justifyContent="End"
+                                            alignItems="Center"
+                                            class="sapUiMediumMarginTop">
+
+                                            <VBox
+                                                width="280px"
+                                                class="sapUiSmallMarginEnd">
+
+                                                <Title
+                                                    text="Total Claim Amount"
+                                                    level="H4"/>
+
+                                                <Text
+                                                    text="Total converted expense amount"
+                                                    class="sapUiTinyMarginTop"/>
+                                            </VBox>
+
+                                            <ObjectNumber
+                                                number="{totalAmount}"
+                                                unit="INR"
+                                                emphasized="true"
+                                                state="Success"
+                                                class="sapUiSmallMarginEnd"/>
+                                        </HBox>
+
+                                    </VBox>
+
+
+                                </uxap:blocks>
+
+                            </uxap:ObjectPageSubSection>
+                        </uxap:subSections>
+
+                    </uxap:ObjectPageSection>
+
+
+                    <!-- SECTION 3: APPROVAL TIMELINE -->
+                    <uxap:ObjectPageSection 
+                        title="Approval Timeline"
+                        visible="{= %{status} !== 'Withdrawn' }">
+
+                        <uxap:subSections>
+                            <uxap:ObjectPageSubSection>
+
+                                <uxap:blocks>
+
+                                    <VBox
+                                        width="100%"
+                                        class="sapUiMediumMarginTop sapUiMediumMarginBottom">
+
+                                        <Title
+                                            text="Approval Timeline"
+                                            level="H3"
+                                            class="sapUiSmallMarginBottom"/>
+
+                                        <timeline:Timeline
+                                            id="approvalTimeline"
+                                            width="100%"
+                                            axisOrientation="Horizontal"
+                                            showHeaderBar="false"
+                                            enableDoubleSided="false"
+                                            sortOldestFirst="true"
+                                            content="{timeline>/events}">
+
+                                            <timeline:content>
+                                                <timeline:TimelineItem
+                                                    dateTime="{timeline>date}"
+                                                    title="{timeline>title}"
+                                                    text="{timeline>description}"
+                                                    userName="{timeline>person}"
+                                                    icon="{timeline>icon}"
+                                                    status="{timeline>state}"/>
+                                            </timeline:content>
+
+                                        </timeline:Timeline>
+
+                                    </VBox>
+
+                                </uxap:blocks>
+
+                            </uxap:ObjectPageSubSection>
+                        </uxap:subSections>
+
+                    </uxap:ObjectPageSection>
+
+
+                </uxap:sections>
+
+            </uxap:ObjectPageLayout>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

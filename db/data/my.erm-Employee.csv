@@ -1,0 +1,11 @@
+email,empNo,firstName,lastName,bankAccount,department_departmentCode,manager_email
+pooja@gmail.com,EMP001,Pooja,A,123456789012,IT,
+arun@gmail.com,EMP002,Arun,Kumar,123456789013,IT,pooja@gmail.com
+divya@gmail.com,EMP003,Divya,Shree,123456789014,HR,pooja@gmail.com
+rajesh@gmail.com,EMP004,Rajesh,Kumar,123456789015,FIN,pooja@gmail.com
+priya@gmail.com,EMP005,Priya,Devi,123456789016,SALES,pooja@gmail.com
+karthik@gmail.com,EMP006,Karthik,Rajan,123456789017,IT,arun@gmail.com
+meena@gmail.com,EMP007,Meena,Devi,123456789018,HR,divya@gmail.com
+suresh@gmail.com,EMP008,Suresh,Babu,123456789019,FIN,rajesh@gmail.com
+uma29lakshmi@gmail.com,EMP009,Uma,Lakshmi,456765123789,OPS,pooja@gmail.com
+iamthamizh07@gmail.com,EMP010,Thamizh,R,876534565432,OPS,pooja@gmail.com

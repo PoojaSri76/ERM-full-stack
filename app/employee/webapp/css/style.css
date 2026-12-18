@@ -1,0 +1,82 @@
+.claimIdText {
+    font-size: 0.8rem !important;
+    color: #89919a !important;
+}
+
+
+.welcomeBanner {
+    background-image:
+        linear-gradient(
+            to right,
+            rgba(0, 0, 0, 0.65) 0%,
+            rgba(0, 0, 0, 0.25) 40%,
+            rgba(0, 0, 0, 0.0) 75%
+        ),
+        url("../images/Sunrise_Airport_Departure_Scene.png");
+
+    background-size: cover;
+    background-position: right 70%;
+    background-repeat: no-repeat;
+
+    min-height: 250px;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Banner content layout */
+.welcomeContent {
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 30px 35px;
+    box-sizing: border-box;
+}
+
+/* Welcome title */
+.welcomeBanner .sapMTitle {
+    color: white !important;
+    font-size: 2rem !important;
+    font-weight: 700 !important;
+}
+
+/* Description */
+.welcomeBanner .sapMText {
+    color: white !important;
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+}
+
+/* Button */
+.welcomeBanner .sapMBtn {
+    margin-top: auto;
+}
+
+.createExpenseBtn .sapMBtnInner {
+    height: 2.6rem !important;
+    padding: 0 1rem !important;
+    border-radius: 6px !important;
+
+    background: rgba(255, 255, 255, 0.15) !important;
+    border: 1px solid rgba(255, 255, 255, 0.8) !important;
+}
+
+.createExpenseBtn .sapMBtnContent {
+    color: white !important;
+    font-size: 0.9rem !important;
+    font-weight: 600 !important;
+    line-height: 2.5rem !important;
+}
+
+.createExpenseBtn .sapMBtnIcon {
+    color: white !important;
+    font-size: 1rem !important;
+    line-height: 2.5rem !important;
+    margin-right: 0.4rem !important;
+}
+
+/* Hover effect */
+.createExpenseBtn .sapMBtnInner:hover {
+    background: rgba(255, 255, 255, 0.3) !important;
+}

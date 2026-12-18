@@ -1,0 +1,322 @@
+
+<mvc:View
+    controllerName="employee.controller.CreateExpense"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:layout="sap.ui.layout"
+    xmlns:unified="sap.ui.unified">
+
+    <Page
+        title="Create Expense"
+        showNavButton="true"
+        navButtonPress=".onNavBack">
+
+        <content>
+            <Wizard
+                id="expenseWizard"
+                renderMode="Page"
+                showNextButton="false">
+
+                <!-- STEP 1: TRIP DETAILS -->
+                <WizardStep
+                    id="tripStep"
+                    title="Trip Details"
+                    validated="false">
+
+                    <Text text="Enter your business trip details before adding expense items."/>
+
+                    <layout:Grid
+                        defaultSpan="L6 M6 S12"
+                        hSpacing="2"
+                        vSpacing="2"
+                        class="sapUiMediumMargin">
+
+                        <layout:content>
+                            <VBox>
+                                <Label text="Trip Purpose" required="true"/>
+                                <Input
+                                    value="{wizard>/tripPurpose}"
+                                    placeholder="Example: Client meeting"
+                                    width="100%"/>
+                            </VBox>
+
+                            <VBox>
+                                <Label text="Destination" required="true"/>
+                                <Input
+                                    value="{wizard>/destination}"
+                                    placeholder="Example: Bangalore"
+                                    width="100%"/>
+                            </VBox>
+
+                            <VBox>
+                                <Label text="Travel From Date" required="true"/>
+                                <DatePicker
+                                    value="{wizard>/travelFromDate}"
+                                    valueFormat="yyyy-MM-dd"
+                                    displayFormat="dd MMM yyyy"
+                                    change=".onTravelFromDateChange"
+                                    width="100%"/>
+                            </VBox>
+
+                            <VBox>
+                                <Label text="Travel To Date" required="true"/>
+                                <DatePicker
+                                    value="{wizard>/travelToDate}"
+                                    valueFormat="yyyy-MM-dd"
+                                    displayFormat="dd MMM yyyy"
+                                    minDate="{wizard>/minTravelToDate}"
+                                    change=".onTravelToDateChange"
+                                    width="100%"/>
+                            </VBox>
+                        </layout:content>
+                    </layout:Grid>
+                </WizardStep>
+
+                <!-- STEP 2: EXPENSE DETAILS -->
+                <WizardStep
+                    id="expenseStep"
+                    title="Expense Details"
+                    validated="false">
+
+                    <Text
+                        text="A receipt is mandatory for every expense item. Please upload a receipt for each expense before submitting."
+                        class="sapUiSmallMarginBottom"/>
+
+                    <VBox class="sapUiSmallMargin">
+
+                        <Title text="Expense Items" level="H3"/>
+
+                        <List
+                            id="expenseItemsList"
+                            items="{wizard>/expenseItems}"
+                            showSeparators="Inner">
+
+                            <CustomListItem>
+                                <VBox class="sapUiMediumMargin">
+
+                                    <Toolbar>
+                                        <Title
+                                            text="{= 'Item ' + ${wizard>itemNumber} }"
+                                            level="H4"/>
+                                        <ToolbarSpacer/>
+                                        <Button
+                                            icon="sap-icon://delete"
+                                            type="Transparent"
+                                            tooltip="Remove expense"
+                                            press=".onRemoveExpenseItem"/>
+                                    </Toolbar>
+
+                                    <layout:Grid
+                                        defaultSpan="L6 M6 S12"
+                                        hSpacing="1"
+                                        vSpacing="1"
+                                        class="sapUiSmallMarginTop">
+
+                                        <layout:content>
+
+                                            <VBox>
+                                                <Label text="Category" required="true"/>
+                                                <Select
+                                                    selectedKey="{wizard>category_ID}"
+                                                    width="100%"
+                                                    forceSelection="false"
+                                                    items="{/Category}">
+                                                    <items>
+                                                        <core:Item
+                                                            key="{ID}"
+                                                            text="{description}"/>
+                                                    </items>
+                                                </Select>
+                                            </VBox>
+
+                                            <VBox>
+                                                <Label text="Expense Date" required="true"/>
+                                                <DatePicker
+                                                    value="{wizard>expenseDate}"
+                                                    valueFormat="yyyy-MM-dd"
+                                                    displayFormat="dd MMM yyyy"
+                                                    minDate="{wizard>/expenseMinDate}"
+                                                    maxDate="{wizard>/expenseMaxDate}"
+                                                    change=".onExpenseDateChange"
+                                                    width="100%"/>
+                                            </VBox>
+
+                                            <VBox>
+                                                <Label text="Description" required="true"/>
+                                                <Input
+                                                    value="{wizard>description}"
+                                                    placeholder="Enter expense description"/>
+                                            </VBox>
+
+                                            <VBox>
+                                                <Label text="Amount" required="true"/>
+                                                <Input
+                                                    value="{wizard>amount}"
+                                                    type="Number"
+                                                    placeholder="Enter amount"/>
+                                            </VBox>
+
+                                            <VBox>
+                                                <Label text="Currency" required="true"/>
+                                                <Select
+                                                    selectedKey="{wizard>currency}"
+                                                    width="100%"
+                                                    items="{/Currency}">
+                                                    <items>
+                                                        <core:Item
+                                                            key="{code}"
+                                                            text="{= ${code} + ' - ' + ${name} }"/>
+                                                    </items>
+                                                </Select>
+                                            </VBox>
+
+                                            <VBox>
+                                                <Label text="Upload Receipt" required="true"/>
+                                                <unified:FileUploader
+                                                    buttonText="Choose Receipt"
+                                                    placeholder="Select a receipt file"
+                                                    fileType="pdf,jpg,jpeg,png,txt"
+                                                    change=".onReceiptChange"
+                                                    width="100%"/>
+                                            </VBox>
+
+                                        </layout:content>
+                                    </layout:Grid>
+
+                                    <MessageStrip
+                                        text="{= ${wizard>receiptFileName} ? 'Receipt attached: ' + ${wizard>receiptFileName} : 'Receipt is mandatory for this expense item. Please upload a receipt before submitting.' }"
+                                        type="{= ${wizard>receiptFileName} ? 'Success' : 'Warning' }"
+                                        showIcon="true"
+                                        showCloseButton="false"
+                                        class="sapUiSmallMarginTop sapUiSmallMarginBottom"/>
+
+                                    <HBox
+                                        alignItems="Center"
+                                        visible="{= !!${wizard>receiptAttachment} }"
+                                        class="sapUiSmallMarginBottom">
+
+                                        <Link
+                                            text="View Receipt"
+                                            press=".onViewReceipt"/>
+
+                                    </HBox>
+
+                                </VBox>
+                            </CustomListItem>
+                        </List>
+
+                        <Button
+                            text="Add Another Expense"
+                            icon="sap-icon://add"
+                            type="Emphasized"
+                            press=".onAddExpenseItem"
+                            class="sapUiSmallMarginTop"/>
+
+                    </VBox>
+                </WizardStep>
+
+                <!-- STEP 3: REVIEW -->
+                <WizardStep
+                    id="reviewStep"
+                    title="Review &amp; Submit"
+                    validated="false">
+
+                    <Text
+                        text="Review your trip purpose and all expense items. Make sure every item has a receipt attached."
+                        class="sapUiSmallMarginBottom"/>
+
+                    <MessageStrip
+                        text="Please review all details before saving. Once saved, this expense claim will be retained as a draft and cannot be modified."
+                        type="Information"
+                        showIcon="true"
+                        showCloseButton="false"
+                        class="sapUiMediumMarginBottom"/>
+
+                    <VBox class="sapUiMediumMargin">
+
+                        <Title text="Trip Information" level="H3"/>
+
+                        <Label text="Trip Purpose"/>
+                        <Text text="{wizard>/tripPurpose}"/>
+
+                        <Label text="Destination"/>
+                        <Text text="{wizard>/destination}"/>
+
+                        <Label text="Travel From Date"/>
+                        <Text text="{wizard>/travelFromDate}"/>
+
+                        <Label text="Travel To Date"/>
+                        <Text text="{wizard>/travelToDate}"/>
+
+                        <Title
+                            text="Expense Summary"
+                            level="H3"
+                            class="sapUiMediumMarginTop"/>
+
+                        <List items="{wizard>/expenseItems}">
+                            <ObjectListItem
+                                title="{wizard>description}"
+                                intro="{wizard>category_ID}"
+                                number="{wizard>amount}"
+                                numberUnit="{wizard>currency}">
+                                <attributes>
+                                    <ObjectAttribute
+                                        text="{= 'Date: ' + ${wizard>expenseDate} }"/>
+                                    <ObjectAttribute
+                                        text="{= 'Receipt: ' + ${wizard>receiptFileName} }"/>
+                                </attributes>
+                            </ObjectListItem>
+                        </List>
+
+                    </VBox>
+                </WizardStep>
+
+            </Wizard>
+        </content>
+
+        <!-- FOOTER BUTTONS -->
+        <footer>
+            <OverflowToolbar>
+
+                <Button
+                    text="Discard"
+                    icon="sap-icon://delete"
+                    type="Transparent"
+                    press=".onDiscard"/>
+
+                <ToolbarSpacer/>
+
+                <Button
+                    text="Previous"
+                    icon="sap-icon://navigation-left-arrow"
+                    visible="{wizardUI>/showPrevious}"
+                    press=".onPreviousStep"/>
+
+                <Button
+                    text="Next"
+                    icon="sap-icon://navigation-right-arrow"
+                    iconFirst="false"
+                    visible="{wizardUI>/showNext}"
+                    type="Emphasized"
+                    press=".onNextStep"/>
+
+                <Button
+                    text="Save for Later"
+                    icon="sap-icon://save"
+                    visible="{wizardUI>/showFinalActions}"
+                    tooltip="Save as a draft. This claim cannot be modified after saving."
+                    press=".onSaveForLater"/>
+
+                <Button
+                    text="Submit"
+                    icon="sap-icon://paper-plane"
+                    type="Emphasized"
+                    visible="{wizardUI>/showFinalActions}"
+                    press=".onSubmitClaim"/>
+
+            </OverflowToolbar>
+        </footer>
+
+    </Page>
+</mvc:View>

@@ -1,0 +1,92 @@
+{
+  "name": "erm",
+  "version": "1.0.0",
+  "dependencies": {
+    "@cap-js/hana": "^3",
+    "@sap-cloud-sdk/http-client": "^4.7.0",
+    "@sap-cloud-sdk/resilience": "^4.7.0",
+    "@sap/cds": "^10",
+    "@sap/xssec": "^4",
+    "axios": "^1.22.0",
+    "dotenv": "^18.0.10",
+    "nodemailer": "^10.6.7"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^3",
+    "cds-plugin-ui5": "^0.13.0"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch-employee": "cds watch --open employee/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "watch-approver": "cds watch --open approver/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "watch-finance": "cds watch --open finance/index.html?sap-ui-xx-viewCache=false --livereload false"
+  },
+  "private": true,
+  "cds": {
+    "server": {
+      "body_parser": {
+        "limit": "10mb"
+      }
+    },
+    "requires": {
+      "db": {
+        "kind": "sqlite",
+        "credentials": {
+          "url": "db.sqlite"
+        }
+      },
+      "currencyAPI": {
+        "kind": "rest",
+        "credentials": {
+          "destination": "Currency-Converter"
+        }
+      },
+      "auth": {
+        "kind": "basic",
+        "users": {
+          "pooja@gmail.com": {
+            "password": "1234",
+            "roles": [
+              "Employee",
+              "Manager",
+              "Finance"
+            ]
+          },
+          "iamthamizh07@gmail.com": {
+            "password": "1234",
+            "roles": [
+              "Employee"
+            ]
+          },
+          "rajesh@gmail.com": {
+            "password": "1234",
+            "roles": [
+              "Employee"
+            ]
+          },
+          "uma29lakshmi@gmail.com": {
+            "password": "1234",
+            "roles": [
+              "Employee"
+            ]
+          },
+          "*": false
+        }
+      },
+      "[production]": {
+        "auth": "xsuaa"
+      },
+      "destinations": true,
+      "html5-repo": true,
+      "workzone": true
+    }
+  },
+  "workspaces": [
+    "app/*"
+  ],
+  "sapux": [
+    "app/employee",
+    "app/approver",
+    "app/finance"
+  ]
+}
